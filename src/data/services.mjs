@@ -1,8 +1,9 @@
 // Every service gets its own page at /services/<slug>/.
-// `icon` maps to an inline SVG in build.mjs.
+// `icon` maps to an inline SVG in build.mjs. `financing` marks the deck services.
 export const services = [
   {
     slug: 'custom-deck-building',
+    financing: true,
     name: 'Custom Deck Building',
     navName: 'Custom Decks',
     icon: 'deck',
@@ -37,6 +38,7 @@ export const services = [
   },
   {
     slug: 'composite-decks',
+    financing: true,
     name: 'Composite & PVC Decks',
     navName: 'Composite Decks',
     icon: 'boards',
@@ -70,6 +72,7 @@ export const services = [
   },
   {
     slug: 'wood-decks',
+    financing: true,
     name: 'Cedar & Wood Decks',
     navName: 'Wood Decks',
     icon: 'tree',
@@ -103,6 +106,7 @@ export const services = [
   },
   {
     slug: 'elevated-multi-level-decks',
+    financing: true,
     name: 'Elevated & Multi-Level Decks',
     navName: 'Elevated Decks',
     icon: 'levels',

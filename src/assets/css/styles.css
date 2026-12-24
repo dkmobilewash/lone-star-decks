@@ -72,7 +72,7 @@ p { margin: 0 0 1em; }
 .topbar a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 1.2rem; }
 .topbar a:hover { color: var(--wood-light); }
 .site-header { background: var(--white); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(16, 41, 74, 0.08); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 86px; }
+.header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 86px; }
 .brand img { height: 80px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 1.4rem; }
 .nav-list { display: flex; list-style: none; margin: 0; padding: 0; gap: 0.3rem; }
@@ -90,8 +90,11 @@ p { margin: 0 0 1em; }
 }
 .has-menu:hover .menu, .has-menu:focus-within .menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .menu ul { list-style: none; margin: 0; padding: 0; }
+/* The area menu is wide, so it centers on the header rather than its menu item. */
+.nav-list > li.has-mega { position: static; }
+.has-mega .menu::before { content: ''; position: absolute; left: 0; right: 0; top: -28px; height: 28px; }
 .menu-services ul { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 2px 1rem; }
-.menu-areas { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 1.2rem; }
+.menu-areas { display: grid; grid-template-columns: repeat(5, minmax(140px, 1fr)); gap: 1.2rem; }
 .menu a { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.5rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 0.97rem; }
 .menu a:hover { background: var(--sand); color: var(--wood); }
 .menu a .icon { color: var(--wood); }
@@ -222,6 +225,34 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .cta-band .btn-wood { background: var(--navy); }
 .cta-band .btn-wood:hover { background: var(--navy-3); }
 
+/* ---------- Financing ---------- */
+.financing { background: var(--wood-light); padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
+.financing-inner { display: flex; align-items: center; gap: 1.6rem; }
+.financing-inner > div { flex: 1; }
+.financing .card-icon { background: #fff; margin: 0; }
+.financing h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin-bottom: 0.4rem; }
+.financing p { margin: 0; color: var(--ink); font-size: 1.1rem; }
+
+/* ---------- Reviews & map ---------- */
+.reviews-grid { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 1.4rem; align-items: stretch; }
+.rating-card { background: var(--navy); color: #dbe4f0; border-radius: var(--radius); padding: 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.rating-card .eyebrow { color: #f0a868; }
+.rating-score { font-family: var(--display); font-size: 4rem; line-height: 1; color: #fff; margin: 0 0 0.4rem; }
+.stars { display: inline-flex; gap: 4px; color: #f6b23c; margin-bottom: 0.6rem; }
+.stars .icon { width: 26px; height: 26px; fill: currentColor; }
+.rating-label { color: #fff; font-weight: 700; font-size: 1.1rem; }
+.rating-card .btn { margin-top: auto; }
+.map-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 340px; background: var(--sand); }
+.map-embed { display: block; width: 100%; height: 100%; min-height: 340px; }
+.map-section { display: grid; grid-template-columns: 2fr 1fr; gap: 1.4rem; align-items: stretch; }
+.map-wrap-lg, .map-wrap-lg .map-embed { min-height: 450px; }
+.visit-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; }
+.visit-card h3 { font-size: 1.15rem; }
+.visit-list { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.8rem; }
+.visit-list .icon { color: var(--wood); }
+.visit-list a { color: var(--navy); text-decoration: none; font-weight: 600; word-break: break-word; }
+.visit-card .btn { margin-top: auto; }
+
 /* ---------- Quote form ---------- */
 .quote-section { background: var(--navy); color: #dbe4f0; position: relative; }
 .quote-section h2 { color: #fff; }
@@ -243,7 +274,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .quote-form button[disabled] { opacity: 0.7; cursor: wait; }
 .form-note { font-size: 0.9rem; color: var(--muted); margin: 0.4rem 0 0; text-align: center; }
 
-.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
 .contact-card { align-items: center; text-align: center; }
 .contact-card h2 { font-size: 1.4rem; margin-bottom: 0.2rem; }
 .contact-card p { margin: 0; font-weight: 600; color: var(--wood); word-break: break-word; }
@@ -259,7 +290,8 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .site-footer a { color: #dfe7f2; text-decoration: none; }
 .site-footer a:hover { color: #f0a868; }
 .cols-2 { columns: 2; column-gap: 1rem; }
-.footer-contact li { display: flex; align-items: center; gap: 0.5rem; }
+.footer-contact li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.footer-contact li > .icon { margin-top: 0.25em; }
 .footer-contact a { display: inline-flex; align-items: center; gap: 0.5rem; }
 .footer-contact .icon { color: #f0a868; }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 2.5rem; padding: 1.4rem 0; font-size: 0.88rem; }
@@ -268,7 +300,9 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
-  .grid-4, .steps { grid-template-columns: repeat(2, 1fr); }
+  .grid-4, .steps, .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-grid .map-wrap { grid-column: 1 / -1; order: 3; }
   .steps { row-gap: 2.4rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .nav-cta { display: none; }
@@ -304,10 +338,12 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
     border-top: 0; padding: 0 0 0.8rem; width: 100%;
   }
   .menu.is-open { display: block; }
+  .has-mega .menu::before { display: none; }
   .menu-services ul, .menu.menu-areas.is-open { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; }
   .menu-services ul { grid-template-columns: 1fr; }
   .nav-cta { display: inline-flex; }
-  .grid-3, .split, .split-wide, .quote-grid, .region-grid, .contact-cards { grid-template-columns: 1fr; }
+  .grid-3, .split, .split-wide, .quote-grid, .region-grid, .contact-cards, .reviews-grid, .map-section { grid-template-columns: 1fr; }
+  .financing-inner { flex-direction: column; text-align: center; }
   .side-card { position: static; }
   .hero-inner { padding-bottom: 8rem; }
   .hero-home .hero-inner { padding: 4rem 0 4.5rem; }

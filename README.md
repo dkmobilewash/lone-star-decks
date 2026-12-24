@@ -1,13 +1,15 @@
-# Lone Star Decks & Outdoor Living — Website
+# Lonestar Decks & Outdoor Living — Website
 
-A fast static website for **Lone Star Decks & Outdoor Living**, a deck and outdoor living builder serving Hill Country San Antonio.
+A fast static website for **Lonestar Decks & Outdoor Living**, a deck and outdoor living builder serving Hill Country San Antonio.
 📞 (830) 431-1093 · info@lonestardeckstx.com
 
 ## What's included
 
 - **Home, About, Contact, Thank-you and 404 pages**
 - **15 service pages** (`/services/<slug>/`): custom decks, composite decks, wood decks, elevated and multi-level decks, covered patios, pergolas, pavilions, outdoor kitchens, paver patios, fire pits, screened porches, railings, deck repair, staining and outdoor lighting
-- **17 neighborhood pages** (`/service-areas/<slug>/`): Stone Oak, The Dominion, Shavano Park, Hollywood Park, Helotes, Leon Springs, Fair Oaks Ranch, Boerne, Cordillera Ranch, Cibolo Canyons, Timberwood Park, Bulverde, Spring Branch, Canyon Lake, Garden Ridge, Encino Park and Sonterra
+- **23 neighborhood pages** (`/service-areas/<slug>/`) in five groups: North San Antonio; Northwest & I-10; Boerne & Kendall County; US-281 & Comal County; and West, South & East San Antonio (Alamo Ranch / Westover Hills, Converse, Santa Clara, Elmendorf, Pipe Creek, Mico)
+- Address, hours, Google rating and Google Maps embed on the home and contact pages and in the footer
+- A financing block (fixed wording, with no prices or rates) on the home page and the four deck-building service pages
 - Local SEO built in: unique titles and descriptions, canonical URLs, Open Graph tags, `LocalBusiness`, `Service`, `FAQPage` and breadcrumb structured data, plus `sitemap.xml` and `robots.txt`
 - A mobile-first layout with a sticky "Call for a Free Quote" bar on phones
 
@@ -17,7 +19,7 @@ All copy lives in plain data files, so you don't need to touch any HTML:
 
 | File | What it controls |
 | --- | --- |
-| `src/data/site.mjs` | Business name, phone, email, tagline and domain |
+| `src/data/site.mjs` | Business name, phone, email, address, hours, Google rating and map links, tagline and domain |
 | `src/data/services.mjs` | Every service page (text, options, FAQs, related services) |
 | `src/data/areas.mjs` | Every neighborhood page (intro, local notes, popular services, nearby areas, FAQs) |
 | `src/assets/` | Logo, images, CSS and JavaScript |
@@ -47,7 +49,7 @@ Add these in **Vercel → Project → Settings → Environment Variables**, then
 | --- | --- | --- |
 | `RESEND_API_KEY` | Yes | Your Resend API key (starts with `re_`) |
 | `LEAD_TO_EMAIL` | No | Where leads go. Defaults to `scott@lonestardeckstx.com`. Separate several addresses with commas. |
-| `RESEND_FROM_EMAIL` | No | Sender address on your verified domain. Defaults to `Lone Star Decks Website <leads@lonestardeckstx.com>`. |
+| `RESEND_FROM_EMAIL` | No | Sender address on your verified domain. Defaults to `Lonestar Decks & Outdoor Living <leads@lonestardeckstx.com>`. |
 
 The form posts only work on Vercel; `npm run dev` previews the pages but doesn't run `/api/quote`. To test locally, use `vercel dev`.
 

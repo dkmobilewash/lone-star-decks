@@ -1,9 +1,9 @@
-// Static site generator for Lone Star Decks & Outdoor Living.
+// Static site generator for Lonestar Decks & Outdoor Living.
 // Usage: node build.mjs   → writes the full site to ./dist
 import { mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site } from './src/data/site.mjs';
+import { site, fullAddress } from './src/data/site.mjs';
 import { services, serviceBySlug } from './src/data/services.mjs';
 import { areas, areaBySlug, regions } from './src/data/areas.mjs';
 
@@ -40,6 +40,8 @@ const iconPaths = {
   pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   star: '<path d="m12 2 3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  dollar: '<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
 };
 const icon = (name, cls = 'icon') =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
@@ -110,7 +112,7 @@ const header = (path) => `
           <button class="submenu-toggle" aria-label="Show services" aria-expanded="false">▾</button>
           <div class="menu menu-services"><ul>${navServices}</ul></div>
         </li>
-        <li class="has-menu${path.startsWith('/service-areas') ? ' is-active' : ''}">
+        <li class="has-menu has-mega${path.startsWith('/service-areas') ? ' is-active' : ''}">
           <a href="/service-areas/">Service Areas</a>
           <button class="submenu-toggle" aria-label="Show service areas" aria-expanded="false">▾</button>
           <div class="menu menu-areas">${navAreas}</div>
@@ -144,7 +146,8 @@ const footer = () => `
       <ul class="footer-contact">
         <li><a href="${site.phoneHref}">${icon('phone')}${site.phone}</a></li>
         <li><a href="mailto:${site.email}">${icon('mail')}${site.email}</a></li>
-        <li>${icon('pin')}Serving ${esc(site.region)}</li>
+        <li>${icon('pin')}<a href="${site.google.profileUrl}" target="_blank" rel="noopener">${esc(site.address.street)}<br>${esc(site.address.city)}, ${site.address.state} ${site.address.zip}</a></li>
+        <li>${icon('clock')}${esc(site.hours)}</li>
       </ul>
       <a class="btn btn-wood" href="/contact/">Request a Free Quote</a>
     </div>
@@ -178,7 +181,6 @@ const businessSchema = {
   '@type': 'HomeAndConstructionBusiness',
   '@id': abs('/#business'),
   name: site.name,
-  alternateName: site.shortName,
   slogan: site.tagline,
   url: abs('/'),
   logo: abs('/assets/img/logo.png'),
@@ -186,7 +188,16 @@ const businessSchema = {
   telephone: '+1-830-431-1093',
   email: site.email,
   priceRange: '$$',
-  address: { '@type': 'PostalAddress', addressRegion: 'TX', addressCountry: 'US' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: site.hoursSchema.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
+  hasMap: site.google.profileUrl,
   areaServed: areas.map((a) => ({ '@type': 'Place', name: `${a.name}, TX` })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -261,6 +272,57 @@ const ctaBand = (text = 'Ready to transform your backyard?') => `
   </div>
 </section>`;
 
+// Wording is fixed: no amounts, rates or "starting at" prices (those need legal disclosures).
+const financingBlock = () => `
+<section class="section financing">
+  <div class="wrap financing-inner">
+    <span class="card-icon card-icon-lg">${icon('dollar')}</span>
+    <div>
+      <h2>Your dream deck, with monthly payments that fit your budget</h2>
+      <p>Financing is available for qualified buyers. Ask about it when we give you your free, written, itemized quote.</p>
+    </div>
+    <a class="btn btn-wood" href="${site.phoneHref}">${icon('phone')} ${site.phone}</a>
+  </div>
+</section>`;
+
+const pricingFaqs = [
+  { q: 'How much does a deck cost?', a: 'Every deck is priced to its size, height, lot and materials, so we quote each one after walking your property. Sloped lots, rock, stairs, railing type, covers and lighting all affect the price. You get a free, written, itemized quote before you commit to anything, and we can walk you through financing options for qualified buyers.' },
+  { q: 'Do you offer financing?', a: 'Yes. Financing is available for qualified buyers, with monthly payment options to fit your budget. Ask us about it during your free on-site quote.' },
+];
+
+const stars = () => `<span class="stars" aria-hidden="true">${icon('star', 'icon star')}${icon('star', 'icon star')}${icon('star', 'icon star')}${icon('star', 'icon star')}${icon('star', 'icon star')}</span>`;
+
+const mapEmbed = () =>
+  `<iframe class="map-embed" src="${site.google.mapEmbedUrl}" title="${esc(site.name)} on Google Maps" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+
+const visitCard = () => `
+<div class="visit-card">
+  <h3>${esc(site.name)}</h3>
+  <ul class="footer-contact visit-list">
+    <li>${icon('pin')}<span>${esc(site.address.street)}<br>${esc(site.address.city)}, ${site.address.state} ${site.address.zip}</span></li>
+    <li>${icon('clock')}<span>${esc(site.hours)}</span></li>
+    <li>${icon('phone')}<a href="${site.phoneHref}">${site.phone}</a></li>
+    <li>${icon('mail')}<a href="mailto:${site.email}">${site.email}</a></li>
+  </ul>
+  <a class="btn btn-navy btn-block" href="${site.google.profileUrl}" target="_blank" rel="noopener">Get Directions</a>
+</div>`;
+
+const reviewsSection = () => `
+<section class="section reviews">
+  <div class="wrap reviews-grid">
+    <div class="rating-card">
+      <p class="eyebrow">Google reviews</p>
+      <p class="rating-score">${site.google.rating}</p>
+      ${stars()}
+      <p class="rating-label">Rated ${site.google.rating} out of 5 on Google</p>
+      <p>Homeowners across the Hill Country trust us with their backyards. See what they have to say.</p>
+      <a class="btn btn-wood" href="${site.google.profileUrl}" target="_blank" rel="noopener">Read Our Google Reviews ${icon('arrow')}</a>
+    </div>
+    <div class="map-wrap">${mapEmbed()}</div>
+    ${visitCard()}
+  </div>
+</section>`;
+
 const serviceCard = (s, area) => `
 <a class="card service-card" href="${serviceUrl(s)}">
   <span class="card-icon">${icon(s.icon)}</span>
@@ -285,7 +347,7 @@ const pageHero = ({ eyebrow, title, lead, trail, actions = true }) => `
 </section>`;
 
 function layout({ path, title, description, body, schema = [] }) {
-  const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
+  const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
   const ld = [businessSchema, ...schema].map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
   return `<!doctype html>
 <html lang="en">
@@ -326,7 +388,7 @@ const add = (path, opts) => pages.push({ path, html: layout({ path, ...opts }) }
 
 // ---------- Home ----------
 add('/', {
-  title: `Deck Builder San Antonio & Texas Hill Country | ${site.shortName}`,
+  title: `Deck Builder San Antonio & Texas Hill Country | ${site.name}`,
   description: `${site.name} builds custom decks, covered patios, pergolas and outdoor kitchens across Stone Oak, Boerne, Helotes, Fair Oaks Ranch and the Hill Country. Call ${site.phone} for a free quote.`,
   body: `
 <section class="hero hero-home">
@@ -343,9 +405,10 @@ add('/', {
       <a class="btn btn-ghost" href="#quote">Get a Free Quote</a>
     </div>
     <ul class="hero-points">
+      <li>${icon('star')} Rated ${site.google.rating} on Google</li>
       <li>${icon('check')} Free on-site quotes</li>
       <li>${icon('check')} HOA &amp; permits handled</li>
-      <li>${icon('check')} Built for Hill Country lots</li>
+      <li>${icon('check')} Financing available</li>
     </ul>
   </div>
 </section>
@@ -364,7 +427,7 @@ add('/', {
 <section class="section section-sand">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Why Lone Star Decks</p>
+      <p class="eyebrow">Why Lonestar Decks &amp; Outdoor Living</p>
       <h2>Built for the Hill Country — not a flat suburban lot</h2>
       <p>Hill Country backyards come with limestone just under the surface, steep grades, heritage live oaks, HOA review boards and a summer sun that punishes cheap materials. We design and build with all of that in mind.</p>
       <p>The result is an outdoor space that’s solid underfoot, comfortable in July and good-looking for years.</p>
@@ -398,8 +461,8 @@ add('/', {
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Where we work</p>
-      <h2>Serving Hill Country San Antonio neighborhoods</h2>
-      <p>We build throughout North San Antonio, the I-10 corridor, Boerne and Comal County.</p>
+      <h2>Serving Hill Country &amp; greater San Antonio</h2>
+      <p>We build throughout North San Antonio, the I-10 corridor, Boerne, Comal County and West, South &amp; East San Antonio.</p>
     </div>
     <div class="region-grid">${regions
       .map(
@@ -420,6 +483,10 @@ add('/', {
   </div>
 </section>
 
+${financingBlock()}
+
+${reviewsSection()}
+
 ${quoteSection({ page: 'Home' })}
 `,
   schema: [faqSchema(homeFaqs())],
@@ -427,8 +494,9 @@ ${quoteSection({ page: 'Home' })}
 
 function homeFaqs() {
   return [
-    { q: 'What areas do you serve?', a: `We serve North San Antonio and the Texas Hill Country, including ${areas.map((a) => a.name).join(', ')}.` },
+    { q: 'What areas do you serve?', a: `We serve the Texas Hill Country and greater San Antonio from our office in Boerne, including ${areas.map((a) => a.name).join(', ')}.` },
     { q: 'Do you offer free quotes?', a: `Yes. Call ${site.phone} or send us a message and we will schedule a free on-site consultation and written quote.` },
+    ...pricingFaqs,
     { q: 'Do you handle HOA approval and permits?', a: 'Yes. We prepare drawings and material selections for HOA architectural review and pull permits wherever they are required.' },
     { q: 'Should I build a deck or a patio?', a: 'On sloped Hill Country lots, a deck usually creates usable flat space for less than the retaining walls a patio would need. On flat ground, a patio may be more economical. We are happy to price both options.' },
     { q: 'What decking material do you recommend?', a: 'It depends on budget and how much maintenance you want. Composite and PVC are nearly maintenance-free; cedar and hardwoods offer natural beauty; pressure-treated pine is the most affordable. We bring samples to your consultation.' },
@@ -455,7 +523,8 @@ for (const s of services) {
   const trail = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path }];
   const faqs = [
     ...s.faqs,
-    { q: `What areas do you serve for ${s.name.toLowerCase()}?`, a: `We provide ${s.name.toLowerCase()} throughout North San Antonio and the Texas Hill Country, including ${areas.map((a) => a.name).join(', ')}.` },
+    ...(s.financing ? pricingFaqs : []),
+    { q: `What areas do you serve for ${s.name.toLowerCase()}?`, a: `We provide ${s.name.toLowerCase()} throughout the Texas Hill Country and greater San Antonio, including ${areas.map((a) => a.name).join(', ')}.` },
   ];
   const bestAreas = areas.filter((a) => a.popular.includes(s.slug));
   add(path, {
@@ -491,10 +560,11 @@ ${pageHero({ eyebrow: 'Hill Country San Antonio', title: esc(s.title), lead: s.s
     <div class="grid grid-4">${s.benefits.map((b) => `<div class="card benefit"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`).join('')}</div>
   </div>
 </section>
+${s.financing ? financingBlock() : ''}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Service areas</p><h2>${esc(s.name)} across the Hill Country</h2>
-    <p>We build ${esc(s.name.toLowerCase())} in neighborhoods throughout North San Antonio, Boerne and Comal County${bestAreas.length ? ` — it’s an especially popular project in ${bestAreas.slice(0, 4).map((a) => `<a href="${areaUrl(a)}">${esc(a.name)}</a>`).join(', ')}` : ''}.</p></div>
+    <p>We build ${esc(s.name.toLowerCase())} in neighborhoods throughout North San Antonio, Boerne, Comal County and West, South &amp; East San Antonio${bestAreas.length ? ` — it’s an especially popular project in ${bestAreas.slice(0, 4).map((a) => `<a href="${areaUrl(a)}">${esc(a.name)}</a>`).join(', ')}` : ''}.</p></div>
     ${areaChips(areas)}
   </div>
 </section>
@@ -664,14 +734,21 @@ ${quoteSection({ page: 'About' })}`,
 // ---------- Contact ----------
 add('/contact/', {
   title: 'Contact Us for a Free Quote',
-  description: `Call ${site.phone} or email ${site.email} for a free deck or outdoor living quote anywhere in Hill Country San Antonio.`,
+  description: `Call ${site.phone}, email ${site.email} or visit us at ${fullAddress} for a free deck or outdoor living quote. Open ${site.hours}.`,
   body: `
 ${pageHero({ eyebrow: 'Contact', title: 'Call for a <span>free quote</span>', lead: `Call ${site.phone}, email ${site.email} or send the form below — we’ll get back to you quickly.`, trail: [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }] })}
 <section class="section">
   <div class="wrap contact-cards">
     <a class="card contact-card" href="${site.phoneHref}"><span class="card-icon">${icon('phone')}</span><h2>Call</h2><p>${site.phone}</p></a>
     <a class="card contact-card" href="mailto:${site.email}"><span class="card-icon">${icon('mail')}</span><h2>Email</h2><p>${site.email}</p></a>
-    <a class="card contact-card" href="/service-areas/"><span class="card-icon">${icon('pin')}</span><h2>Service Area</h2><p>${esc(site.region)}</p></a>
+    <a class="card contact-card" href="${site.google.profileUrl}" target="_blank" rel="noopener"><span class="card-icon">${icon('pin')}</span><h2>Office</h2><p>${esc(fullAddress)}</p></a>
+    <div class="card contact-card"><span class="card-icon">${icon('clock')}</span><h2>Hours</h2><p>${esc(site.hours)}</p></div>
+  </div>
+</section>
+<section class="section section-sand">
+  <div class="wrap map-section">
+    <div class="map-wrap map-wrap-lg">${mapEmbed()}</div>
+    ${visitCard()}
   </div>
 </section>
 ${quoteSection({ page: 'Contact', heading: 'Tell us about your project' })}`,
@@ -681,7 +758,7 @@ ${quoteSection({ page: 'Contact', heading: 'Tell us about your project' })}`,
 // ---------- Thank you & 404 ----------
 add('/thank-you/', {
   title: 'Thank You',
-  description: 'Thanks for contacting Lone Star Decks & Outdoor Living.',
+  description: `Thanks for contacting ${site.name}.`,
   body: `
 ${pageHero({ eyebrow: 'Message received', title: 'Thanks — we’ll be in touch soon!', lead: `We received your request and will reach out shortly. Need us sooner? Call ${site.phone}.`, actions: false })}
 <section class="section"><div class="wrap center"><a class="btn btn-wood" href="${site.phoneHref}">${icon('phone')} ${site.phone}</a> <a class="btn btn-navy" href="/">Back to Home</a></div></section>`,

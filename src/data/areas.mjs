@@ -5,6 +5,7 @@ export const regions = [
   { key: 'northwest', name: 'Northwest & I-10 Corridor' },
   { key: 'boerne', name: 'Boerne & Kendall County' },
   { key: 'comal', name: 'US-281 & Comal County' },
+  { key: 'wse', name: 'West, South & East San Antonio' },
 ];
 
 export const areas = [
@@ -397,6 +398,144 @@ export const areas = [
     faqs: [
       { q: 'Can you build a deck facing the golf course?', a: 'Yes. We design golf course–facing decks with open railings and, where needed, consider protection from stray balls.' },
       { q: 'Do you renovate older outdoor kitchens and patios?', a: 'Yes. We can update countertops, add a cover, expand a patio or tie it into a new deck.' },
+    ],
+  },
+  {
+    slug: 'alamo-ranch-westover-hills',
+    name: 'Alamo Ranch / Westover Hills',
+    region: 'wse',
+    location: 'Far West San Antonio along Loop 1604, Culebra Road and Highway 151',
+    zips: ['78253', '78245', '78251'],
+    intro: [
+      'Alamo Ranch and Westover Hills are two of the fastest-growing parts of West San Antonio, packed with newer master-planned neighborhoods off Loop 1604, Culebra Road and Highway 151. Many homes here came with a small slab patio and a bare backyard that is ready to become real outdoor living space.',
+      'We help West Side homeowners add shade and usable space with covered patios, pergolas, composite decks, paver patios and outdoor kitchens sized for suburban lots.',
+    ],
+    lotNotes: [
+      { title: 'Builder-grade patios', text: 'Most newer homes start with a small slab. We extend it, cover it or build a deck beside it to create a full outdoor room.' },
+      { title: 'HOA guidelines', text: 'Alamo Ranch and Westover Hills neighborhoods have HOA rules for structures, colors and setbacks. We handle the submittals.' },
+      { title: 'Clay soils', text: 'Much of the West Side has clay that shrinks and swells. We size footings and patio bases for that movement.' },
+      { title: 'Full sun, few trees', text: 'Young landscapes mean little natural shade, so patio covers and pergolas make the biggest difference.' },
+    ],
+    popular: ['covered-patios', 'pergolas', 'composite-decks', 'paver-patios', 'outdoor-kitchens'],
+    nearby: ['helotes', 'leon-springs', 'the-dominion', 'shavano-park'],
+    faqs: [
+      { q: 'Can you extend the patio slab that came with my home?', a: 'Yes. We can add pavers or a deck beside the existing slab, and cover all or part of it with a patio cover or pergola.' },
+      { q: 'Will my HOA allow a patio cover?', a: 'Most HOAs in Alamo Ranch and Westover Hills allow patio covers that match the home. We prepare drawings and material details for your HOA submittal.' },
+    ],
+  },
+  {
+    slug: 'converse',
+    name: 'Converse',
+    region: 'wse',
+    location: 'Northeast Bexar County off FM 78 and Loop 1604',
+    zips: ['78109'],
+    intro: [
+      'Converse is a growing city on the northeast side of San Antonio, with established neighborhoods and new subdivisions between FM 78, Loop 1604 and I-10. Families here want backyards that work for grilling, relaxing and getting out of the sun.',
+      'We build covered patios, pergolas, decks, paver patios and outdoor kitchens across Converse, designed for the flatter lots and clay soils of the northeast side.',
+    ],
+    lotNotes: [
+      { title: 'City of Converse permits', text: 'Converse has its own permitting process. We confirm what your project needs and handle the paperwork.' },
+      { title: 'Expansive clay', text: 'Clay soils move with wet and dry seasons. We use proper footings and compacted bases to keep structures and patios stable.' },
+      { title: 'Flat, open lots', text: 'Flatter yards are well suited to paver patios with a pergola or cover.' },
+      { title: 'HOA neighborhoods', text: 'Many newer subdivisions have HOA guidelines. We prepare the submittal package for you.' },
+    ],
+    popular: ['covered-patios', 'paver-patios', 'pergolas', 'composite-decks', 'outdoor-kitchens'],
+    nearby: ['santa-clara', 'garden-ridge', 'cibolo-canyons', 'elmendorf'],
+    faqs: [
+      { q: 'Do you build in Converse?', a: 'Yes. We build covered patios, decks, pergolas and outdoor kitchens throughout Converse and the surrounding northeast side.' },
+      { q: 'Is a deck or a patio better on a flat Converse lot?', a: 'On flat ground, a paver patio is often the most economical option. A low composite deck works well when you want a raised, level surface off the back door. We can price both.' },
+    ],
+  },
+  {
+    slug: 'santa-clara',
+    name: 'Santa Clara',
+    region: 'wse',
+    location: 'A small Guadalupe County city east of Converse',
+    zips: ['78124'],
+    intro: [
+      'Santa Clara is a small, rural city in Guadalupe County, just east of the San Antonio metro. Homes here often sit on larger lots and acreage with plenty of room to spread out.',
+      'We build pavilions, covered patios, decks, outdoor kitchens and fire pit areas in Santa Clara that make the most of open country lots.',
+    ],
+    lotNotes: [
+      { title: 'Larger rural lots', text: 'Room for freestanding pavilions, outdoor kitchens and fire pits away from the house.' },
+      { title: 'Open sun', text: 'Fewer trees mean solid-roof covers and pavilions deliver the most comfort.' },
+      { title: 'Clay and sandy soils', text: 'We design footings and patio bases for the soil on your lot.' },
+      { title: 'Local requirements', text: 'We confirm city and county requirements for your property before we build.' },
+    ],
+    popular: ['pavilions-gazebos', 'covered-patios', 'outdoor-kitchens', 'fire-pits-fireplaces', 'custom-deck-building'],
+    nearby: ['converse', 'elmendorf', 'garden-ridge', 'bulverde'],
+    faqs: [
+      { q: 'Do you travel out to Santa Clara?', a: 'Yes. Santa Clara is part of our service area, and quotes are always free.' },
+      { q: 'Can you build a pavilion on acreage?', a: 'Yes. Freestanding pavilions are a great fit for larger Santa Clara lots, often paired with an outdoor kitchen or fire pit.' },
+    ],
+  },
+  {
+    slug: 'elmendorf',
+    name: 'Elmendorf',
+    region: 'wse',
+    location: 'Southeast Bexar County near Calaveras Lake',
+    zips: ['78112'],
+    intro: [
+      'Elmendorf is a small city in southeast Bexar County with a country feel, larger lots and easy access to Calaveras Lake and the San Antonio River.',
+      'We build covered patios, pavilions, decks, outdoor kitchens and fire pits for Elmendorf homeowners who want shaded outdoor space with room to entertain.',
+    ],
+    lotNotes: [
+      { title: 'Country lots', text: 'Bigger yards allow for pavilions, outdoor kitchens and fire pit areas.' },
+      { title: 'Shade where there is none', text: 'Open lots benefit most from solid-roof patio covers and pavilions.' },
+      { title: 'Soil and drainage', text: 'We grade patios and set footings to handle the soil and drainage on your property.' },
+      { title: 'City or county', text: 'Some properties are inside Elmendorf city limits and others are in the county. We confirm which rules apply.' },
+    ],
+    popular: ['covered-patios', 'pavilions-gazebos', 'outdoor-kitchens', 'fire-pits-fireplaces', 'paver-patios'],
+    nearby: ['santa-clara', 'converse', 'alamo-ranch-westover-hills', 'garden-ridge'],
+    faqs: [
+      { q: 'Do you build in Elmendorf?', a: 'Yes. Elmendorf and the surrounding southeast Bexar County area are part of our service area.' },
+      { q: 'What is the best project for an open, sunny yard?', a: 'A covered patio or freestanding pavilion gives you full shade and rain protection, and pairs well with an outdoor kitchen or fire pit.' },
+    ],
+  },
+  {
+    slug: 'pipe-creek',
+    name: 'Pipe Creek',
+    region: 'wse',
+    location: 'Bandera County along TX-16 west of Helotes',
+    zips: ['78063'],
+    intro: [
+      'Pipe Creek sits in the hills of Bandera County along Highway 16, between Helotes and Bandera, near the Medina River. It is true Hill Country: acreage homesites, rocky slopes, live oaks and long views.',
+      'We build elevated decks, covered patios, pavilions, outdoor kitchens and fire pits for Pipe Creek properties, designed for rugged terrain and big views.',
+    ],
+    lotNotes: [
+      { title: 'Rock and slopes', text: 'Drilled footings and multi-level decks turn rocky hillsides into usable outdoor space.' },
+      { title: 'Acreage homesites', text: 'Room for destination spaces like a pavilion or fire pit with a view.' },
+      { title: 'Rural logistics', text: 'We plan material deliveries and access for longer drives and remote sites.' },
+      { title: 'County requirements', text: 'Pipe Creek is unincorporated. We confirm Bandera County and any HOA requirements for your property.' },
+    ],
+    popular: ['elevated-multi-level-decks', 'pavilions-gazebos', 'covered-patios', 'fire-pits-fireplaces', 'deck-railings'],
+    nearby: ['helotes', 'mico', 'leon-springs', 'boerne'],
+    faqs: [
+      { q: 'Do you build out in Pipe Creek?', a: 'Yes. We build throughout the Pipe Creek area along Highway 16, including acreage and ranch properties.' },
+      { q: 'Can you build a deck on a steep, rocky lot?', a: 'Yes. We drill footings into rock and engineer posts and bracing for the slope.' },
+    ],
+  },
+  {
+    slug: 'mico',
+    name: 'Mico',
+    region: 'wse',
+    location: 'Medina County near Medina Lake',
+    zips: ['78056'],
+    intro: [
+      'Mico is a Hill Country community in Medina County near Medina Lake, with hillside homes, lake-area properties and acreage surrounded by oaks and rolling hills.',
+      'We build elevated decks, screened porches, covered patios and outdoor living spaces in Mico for full-time residents and weekend homes alike.',
+    ],
+    lotNotes: [
+      { title: 'Hillside and lake-area lots', text: 'Elevated and multi-level decks make the most of slopes and views.' },
+      { title: 'Low-maintenance materials', text: 'Composite and PVC decking suit weekend homes that should not need constant upkeep.' },
+      { title: 'View-friendly railings', text: 'Cable and slim metal railings keep views open.' },
+      { title: 'County requirements', text: 'Mico is unincorporated. We confirm Medina County and any HOA or lake-area requirements before building.' },
+    ],
+    popular: ['elevated-multi-level-decks', 'composite-decks', 'screened-porches', 'covered-patios', 'deck-railings'],
+    nearby: ['pipe-creek', 'helotes', 'alamo-ranch-westover-hills', 'leon-springs'],
+    faqs: [
+      { q: 'Do you work on weekend and lake properties near Medina Lake?', a: 'Yes. We can coordinate with you remotely, send progress photos and schedule work around your visits.' },
+      { q: 'What decking holds up best at a lake property?', a: 'Capped composite or PVC resists moisture, mildew and fading with very little maintenance.' },
     ],
   },
 ];

@@ -1,12 +1,27 @@
 // Core business details used across every page.
 export const site = {
-  name: 'Lone Star Decks & Outdoor Living',
-  shortName: 'Lone Star Decks',
+  name: 'Lonestar Decks & Outdoor Living',
   tagline: 'Transforming backyards into spaces built for Texas living',
   url: process.env.SITE_URL || 'https://lonestardeckstx.com',
   phone: '(830) 431-1093',
   phoneHref: 'tel:+18304311093',
   email: 'info@lonestardeckstx.com',
-  region: 'Texas Hill Country & North San Antonio',
-  state: 'TX',
+  region: 'Texas Hill Country & Greater San Antonio',
+  // "Ste 101" keeps us distinct from the other business at this address.
+  address: {
+    street: '5 Upper Cibolo Creek Rd, Ste 101',
+    city: 'Boerne',
+    state: 'TX',
+    zip: '78006',
+  },
+  hours: 'Mon–Sat, 8 AM – 5 PM',
+  hoursSchema: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' }],
+  google: {
+    rating: '5.0',
+    profileUrl: 'https://maps.app.goo.gl/PYLPSrhEk9LX1kxb8',
+    mapEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3627274.4720945666!2d-103.64717298749997!3d29.83138730000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x865c7543c95a40e1%3A0x3d5771deb39cdc29!2sLonestar%20Decks%20%26%20Outdoor%20Living!5e1!3m2!1sen!2sus!4v1798141302706!5m2!1sen!2sus',
+  },
 };
+
+export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;

@@ -4,10 +4,10 @@
 //   RESEND_API_KEY     required  Resend API key (re_...)
 //   LEAD_TO_EMAIL      optional  Where leads go. Comma-separate for several. Default: scott@lonestardeckstx.com
 //   RESEND_FROM_EMAIL  optional  Sender on your verified Resend domain.
-//                                Default: Lone Star Decks Website <leads@lonestardeckstx.com>
+//                                Default: Lonestar Decks & Outdoor Living <leads@lonestardeckstx.com>
 
 const DEFAULT_TO = 'scott@lonestardeckstx.com';
-const DEFAULT_FROM = 'Lone Star Decks Website <leads@lonestardeckstx.com>';
+const DEFAULT_FROM = 'Lonestar Decks & Outdoor Living <leads@lonestardeckstx.com>';
 
 // Field name → label, in the order they appear in the email.
 const FIELDS = [
@@ -58,7 +58,7 @@ function buildEmail(data) {
   const telDigits = data.phone.replace(/[^\d+]/g, '');
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1c2633;max-width:600px">
     <h2 style="color:#10294a;margin:0 0 4px">New quote request</h2>
-    <p style="margin:0 0 16px;color:#5b6676">From the Lone Star Decks website</p>
+    <p style="margin:0 0 16px;color:#5b6676">From the Lonestar Decks &amp; Outdoor Living website</p>
     <table style="border-collapse:collapse;width:100%">${rows}</table>
     <p style="margin-top:20px">
       <a href="tel:${esc(telDigits)}" style="background:#a4521f;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700">Call ${esc(data.name)}</a>
