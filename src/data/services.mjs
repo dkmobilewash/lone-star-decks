@@ -371,6 +371,7 @@ export const services = [
   },
   {
     slug: 'deck-railings',
+    financing: true,
     name: 'Deck Railings',
     navName: 'Railings',
     icon: 'railing',
@@ -404,6 +405,7 @@ export const services = [
   },
   {
     slug: 'deck-repair-restoration',
+    financing: true,
     name: 'Deck Repair & Restoration',
     navName: 'Deck Repair',
     icon: 'wrench',
@@ -437,6 +439,7 @@ export const services = [
   },
   {
     slug: 'deck-staining-sealing',
+    financing: true,
     name: 'Deck Staining & Sealing',
     navName: 'Staining & Sealing',
     icon: 'brush',

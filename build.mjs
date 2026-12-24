@@ -40,6 +40,9 @@ const iconPaths = {
   pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   star: '<path d="m12 2 3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/>',
+  facebook: '<path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8c0-.7.5-1.3 1.3-1.3H15z"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+  youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   dollar: '<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
 };
@@ -132,6 +135,9 @@ const footer = () => `
       <img class="footer-logo" src="/assets/img/logo-sm.webp" alt="${esc(site.name)}" width="180" height="148" loading="lazy">
       <p>${esc(site.tagline)}.</p>
       <p class="footer-sub">🛠️ Decks • Patios • Outdoor Spaces</p>
+      <ul class="social">${site.social
+        .map((n) => `<li><a href="${n.url}" target="_blank" rel="noopener" aria-label="${esc(site.name)} on ${n.name}">${icon(n.icon)}</a></li>`)
+        .join('')}</ul>
     </div>
     <div>
       <h2>Services</h2>
@@ -198,6 +204,7 @@ const businessSchema = {
   },
   openingHoursSpecification: site.hoursSchema.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
   hasMap: site.google.profileUrl,
+  sameAs: site.social.map((n) => n.url),
   areaServed: areas.map((a) => ({ '@type': 'Place', name: `${a.name}, TX` })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -321,6 +328,9 @@ const reviewsSection = () => `
     <div class="map-wrap">${mapEmbed()}</div>
     ${visitCard()}
   </div>
+  <div class="wrap review-list">${site.reviews
+    .map((r) => `<figure class="review-card">${stars()}<blockquote>“${esc(r.text)}”</blockquote><figcaption>${esc(r.name)} · Google review</figcaption></figure>`)
+    .join('')}</div>
 </section>`;
 
 const serviceCard = (s, area) => `

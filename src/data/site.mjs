@@ -16,6 +16,17 @@ export const site = {
   },
   hours: 'Mon–Sat, 8 AM – 5 PM',
   hoursSchema: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' }],
+  social: [
+    { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/lonestardecksandoutdoorliving/' },
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/lonestar.outdoorstx/' },
+    { name: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/channel/UCzR2-vnP2upz6luyRA2Fd2w' },
+  ],
+  // Quoted word for word from Google; names shortened to first name + last initial.
+  reviews: [
+    { name: 'Samantha H.', text: 'Scott and the team recently replaced a large deck for us. The team was professional, courteous and did amazing work, in a very timely manner. The space is now safe and beautiful for many years of enjoyment to come! They were a pleasure to work with and we’d highly recommend for any outdoor living spaces!' },
+    { name: 'Jesse S.', text: 'Could not be happier with the workmanship and quality of this decking company. They were great throughout the entire process from the estimate to the work itself. Our new deck looks amazing. Thanks again!' },
+    { name: 'Miriam S.', text: 'Lonestar Decks and Outdoor Living team was a pleasure to work with. The management keeps their word and promises. i would highly recommend them.' },
+  ],
   google: {
     rating: '5.0',
     profileUrl: 'https://maps.app.goo.gl/PYLPSrhEk9LX1kxb8',
